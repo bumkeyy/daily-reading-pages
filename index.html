@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>앱으로 이동 중...</title>
+    <script>
+        window.onload = function() {
+            // 1. 현재 URL에서 'target' 파라미터 값을 가져옵니다.
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetScheme = urlParams.get('target');
+
+            if (targetScheme) {
+                // 2. target 값이 있으면 해당 주소로 리다이렉트
+                // 보안을 위해 인코딩된 주소를 복원(decode)합니다.
+                window.location.href = decodeURIComponent(targetScheme);
+            } else {
+                document.body.innerHTML = "이동할 주소가 없습니다.";
+            }
+        };
+    </script>
+</head>
+<body>
+    <p>잠시 후 앱으로 이동합니다...</p>
+</body>
+</html>
